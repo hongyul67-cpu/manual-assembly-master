@@ -38,12 +38,18 @@
            'display:inline-block;max-width:100%">' + inner + '</div>';
   }
 
+  /* 칸 높이에 맞춘다 — 뷰어의 .bp-fig svg{width:100%;height:auto} 가 작은 칸의 그림을 칸보다 크게 키워
+     이름표를 덮고 아래가 잘렸다(12-08 검수). 인라인 style 이 이긴다. */
+  function fit(svg) {
+    return String(svg || '').replace('<svg', '<svg style="width:100%;height:100%;max-height:100%;display:block;margin:0 auto"');
+  }
+
   /* 기호 한 무리를 이름표와 함께 늘어놓는다 (배우기의 symGrid 와 같은 모양) */
   function symRow(group, cols) {
     var names = (typeof SYMGROUP !== 'undefined' && SYMGROUP[group]) || [];
     var cells = names.map(function (n) {
       return '<div style="text-align:center">' +
-             '<div style="height:78px">' + SYM[n] + '</div>' +
+             '<div style="height:64px">' + fit(SYM[n]) + '</div>' +
              '<b style="display:block;font-size:13px;color:#1c2430;line-height:1.25;' +
              'margin-top:3px;word-break:keep-all">' + n + '</b></div>';
     }).join('');
@@ -54,7 +60,7 @@
   /* 이름 없이 기호만. 「무엇인지 짚어 보라」에 쓴다 — 이름을 쓰면 정답이 샌다. */
   function symOnly(list, cols) {
     var cells = list.map(function (n) {
-      return '<div style="height:88px">' + SYM[n] + '</div>';
+      return '<div style="height:76px">' + fit(SYM[n]) + '</div>';
     }).join('');
     return box('<div style="display:grid;gap:16px;grid-template-columns:repeat(' +
                (cols || list.length) + ',minmax(0,1fr))">' + cells + '</div>');
@@ -64,7 +70,7 @@
   function toolRow(list, cols) {
     var cells = list.map(function (n) {
       return '<div style="text-align:center">' +
-             '<div style="height:58px">' + toolSvg(n) + '</div>' +
+             '<div style="height:58px">' + fit(toolSvg(n)) + '</div>' +
              '<b style="display:block;font-size:12.5px;color:#1c2430;margin-top:1px;' +
              'word-break:keep-all">' + n + '</b></div>';
     }).join('');
@@ -82,7 +88,7 @@
       else drawMic(cv, value, true);
       /* 화면이 낮은 교실 프로젝터(1366×768)에서도 한 화면에 들어가게 높이를 묶는다 */
       return box('<img src="' + cv.toDataURL() + '" alt="" ' +
-                 'style="display:block;max-width:100%;max-height:30vh;height:auto">', 8);
+                 'style="display:block;max-width:100%;max-height:25vh;height:auto">', 8);   /* 다 열린 장에서 넘쳐 30→25vh (12-08 검수) */
     } catch (e) { return ''; }
   }
 
@@ -93,9 +99,9 @@
       steps.map(function (s, i) {
         var strong = s.charAt(0) === '*';
         var t = strong ? s.slice(1) : s;
-        return (i ? '<span style="color:#8fa0b8">→</span>' : '') +
-          '<span style="background:' + (strong ? '#2563eb' : '#1e2836') + ';' +
-          'border:1px solid ' + (strong ? '#2563eb' : '#33415a') + ';color:#eef3fb;' +
+        return (i ? '<span style="color:#5f667a">→</span>' : '') +
+          '<span style="background:' + (strong ? '#2563eb' : '#eef2f7') + ';' +
+          'border:1px solid ' + (strong ? '#2563eb' : '#cbd5e1') + ';color:' + (strong ? '#fff' : '#1c2430') + ';' +
           'border-radius:8px;padding:4px 9px;' + (strong ? 'font-weight:800' : '') + '">' +
           t + '</span>';
       }).join('') + '</div>';
@@ -104,29 +110,29 @@
   /* 두 칸 비교 */
   function two(h1, l1, h2, l2) {
     var col = function (h, l, c) {
-      return '<div style="flex:1 1 300px;background:#151d29;border:1px solid #2b3a4f;' +
-        'border-radius:12px;padding:9px 12px">' +
-        '<div style="font-weight:800;color:' + c + ';font-size:16px;margin-bottom:5px">' + h + '</div>' +
-        '<div style="font-size:14px;line-height:1.5">' +
+      return '<div style="flex:1 1 300px;background:#f3f6fc;border:1px solid #dbe2ee;' +
+        'border-radius:12px;padding:6px 12px">' +
+        '<div style="font-weight:800;color:' + c + ';font-size:15px;margin-bottom:3px">' + h + '</div>' +
+        '<div style="font-size:13.5px;line-height:1.38">' +
         l.map(function (x) { return '· ' + x; }).join('<br>') + '</div></div>';
     };
     return '<div style="display:flex;gap:12px;flex-wrap:wrap">' +
-           col(h1, l1, '#5eead4') + col(h2, l2, '#fca5a5') + '</div>';
+           col(h1, l1, '#0f8a6e') + col(h2, l2, '#c0304a') + '</div>';
   }
 
   /* 표 */
   function table(cap, head, rows) {
     var th = head.map(function (h) {
-      return '<th style="border:1px solid #3a4a63;padding:3px 10px;background:#1e2836">' + h + '</th>';
+      return '<th style="border:1px solid #cbd5e1;padding:1px 9px;background:#eef2f7">' + h + '</th>';
     }).join('');
     var tr = rows.map(function (r) {
       return '<tr>' + r.map(function (c) {
-        return '<td style="border:1px solid #3a4a63;padding:3px 10px;text-align:center">' + c + '</td>';
+        return '<td style="border:1px solid #cbd5e1;padding:1px 9px;text-align:center">' + c + '</td>';
       }).join('') + '</tr>';
     }).join('');
     return '<div style="text-align:center">' +
-      '<div style="font-weight:800;margin-bottom:4px;font-size:15px">' + cap + '</div>' +
-      '<table style="border-collapse:collapse;font-size:14.5px;margin:0 auto">' +
+      '<div style="font-weight:800;margin-bottom:2px;font-size:14px">' + cap + '</div>' +
+      '<table style="border-collapse:collapse;font-size:13.5px;line-height:1.3;margin:0 auto">'   /* 다 열린 장에서 그림 상자를 넘어 잘려 촘촘하게 (12-08 검수) */ +
       '<tr>' + th + '</tr>' + tr + '</table></div>';
   }
 
