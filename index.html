@@ -811,6 +811,11 @@ const LEARN = [
 
 /* ═══ 11단원 · 시퀀스 제어 ═══ */
 { unit:'11단원 시퀀스 제어', t:'시퀀스 제어란 · 구성 요소', body:
+  /* 더 깊이 → 시퀀스 마스터 (2026-12-08) — 시퀀스(유접점 릴레이) 본편은 sequence-master 로. 이 단원 내용은 그대로, 안내 한 줄만. ?rc= 는 물고 간다 */
+  '<p class="seqm-note" style="margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f0c95a;color:#5a4300;font-size:14px;line-height:1.5">' +
+  '🔌 시퀀스를 처음부터 깊게 — <a href="https://hongyul67-cpu.github.io/sequence-master/' +
+  (location.search.match(/[?&]rc=[^&]*/) || [''])[0].replace(/^&/, '?') +
+  '" target="_blank" rel="noopener" style="color:#8a5a00;font-weight:700">「시퀀스 마스터」</a>(회로를 직접 눌러 보는 시뮬레이터)</p>' +
   '<b>시퀀스 제어</b> — 미리 정해 놓은 순서나 일정한 논리에 의하여 정해진 순서에 따라 ' +
   '제어의 각 단계를 차례로 진행하는 제어.<br><br>' +
   '<b>구성 요소</b> — <span class="kw">조작부 · 제어부 · 구동부 · 검출부 · 표시부</span>' +
