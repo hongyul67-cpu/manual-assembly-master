@@ -69,6 +69,16 @@
   .scaleBox{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);
             border-radius:10px;background:#fff;padding:6px}
   .scaleBox canvas{display:block}
+  .calPair{overflow:hidden;padding:0;border-color:#c0cdd8}
+  .calPairHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#203647;color:#fff}
+  .calPairHead h3{margin:0}.calPairHead span{font-size:13px;font-weight:700;white-space:nowrap;color:#d7edf6}
+  .calPairBody{padding:0 18px 16px}.calPair .scaleBox{box-shadow:inset 0 1px 4px #23394c26}
+  .calFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+  .calFields label{display:flex;align-items:center;gap:6px;padding:8px 10px;border-left:4px solid #1d4ed8;background:#eff5ff;border-radius:5px;font-weight:700}
+  .calFields label:last-child{border-color:#a53a12;background:#fff3ea}
+  .calFields select{font:inherit;color:inherit;margin-left:auto;padding:3px;border:1px solid #9baebd;border-radius:5px;background:#fff}
+  .calPair .explain{margin-bottom:0}.calPair .matched{background:#eaf8ef;border-color:#25824f;color:#175934}
+  .calPair .scaleBox canvas{cursor:crosshair}.calPair .scaleBox canvas.finished{cursor:default}
   .hintbar{font-size:13px;color:var(--dim);margin:6px 0 2px}
   .symGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:10px}
   .symCell{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 6px;text-align:center}
@@ -1700,7 +1710,7 @@ function fitCanvas(cv, w, h){
   return g;
 }
 
-function drawCaliper(cv, value, showAnswer, px){
+function drawCaliper(cv, value, showAnswer, px, marks){
   const P    = px || 30;          // 1mm 당 픽셀
   const MAX  = 32;                // 본척 눈금 범위(mm)
   const X0   = 48;
@@ -1744,6 +1754,16 @@ function drawCaliper(cv, value, showAnswer, px){
   g.strokeStyle='#8b95a3'; g.lineWidth=1;
   g.beginPath(); g.moveTo(0, YC+.5); g.lineTo(W, YC+.5); g.stroke();
 
+  if(marks){
+    const highlight = (x,y,color)=>{
+      x = Math.round(x)+.5;
+      g.strokeStyle=color; g.lineWidth=4;
+      g.beginPath(); g.moveTo(x,YC); g.lineTo(x,y); g.stroke();
+    };
+    if(marks.main !== null) highlight(X0 + marks.main*P, YC-23, '#1d4ed8');
+    if(marks.sub !== null) highlight(vx + marks.sub*.95*P, YC+23, '#a53a12');
+  }
+
   /* 배우기 예시일 때만 빨간 표시 — 게임에서는 그리지 않습니다 */
   if(showAnswer){
     const k = Math.round((value - Math.floor(value))*20);   // 일치하는 아들자 눈금 번호
@@ -1755,6 +1775,7 @@ function drawCaliper(cv, value, showAnswer, px){
     g.beginPath(); g.moveTo(ax+.5, YC-20); g.lineTo(ax+.5, YC+46); g.stroke();
     g.fillText(k+'번 눈금이 일치', ax, YC+60);
   }
+  return {start:X0, zero:vx, pitch:P, seam:YC, max:MAX};
 }
 
 /* ────────────────────────────────────────────────
@@ -1785,7 +1806,7 @@ function drawMic(cv, value, showAnswer, px){
   g.textAlign = 'center';
   for(let i=0; i<=MAX*2; i++){
     const mm = i/2, x = Math.round(X0 + mm*P) + .5;
-    if(x > edge - 1) break;                       // 딤블에 가려진 부분은 보이지 않습니다
+    if(mm > value) break;                         // 실제 위치를 기준으로 노출 여부를 판단합니다
     const whole = (i%2===0);
     g.strokeStyle = '#2f3a47'; g.lineWidth = whole ? 1.6 : 1;
     g.beginPath(); g.moveTo(x, YC); g.lineTo(x, whole ? YC-20 : YC+16); g.stroke();
@@ -1985,6 +2006,70 @@ function startGauge(v){
   drawGauge(v);
 }
 
+function caliperPair(v, round=0){
+  const values = [7.35, 4.80, 8.05, 6.00];
+  const value = values[round], base = Math.floor(value);
+  const match = Math.round(value*20) % 20;
+  const marks = {main:null, sub:null};
+  const card = el('<section class="card calPair"><div class="calPairHead"><h3>짝과 캘리퍼스 눈금 짚기</h3><span>측정 '+(round+1)+' / '+values.length+'</span></div><div class="calPairBody">' +
+    '<p>한 사람은 아들자 0의 위치에서 읽을 본척 눈금을, 짝은 본척과 일직선인 아들자 눈금을 짚으세요. 아들자는 왼쪽 0부터 짧은 눈금도 한 칸씩 셉니다. 정수 mm에 딱 맞으면 0번을 고릅니다.</p>' +
+    '<div class="scaleBox"><canvas aria-label="위쪽 본척과 아래쪽 아들자. 두 눈금은 아래 선택 상자로도 지정할 수 있습니다."></canvas></div>' +
+    '<p class="hintbar">눈금선을 누르거나 아래에서 고르세요. 작은 화면에서는 눈금 그림을 옆으로 밀 수 있습니다.</p>' +
+    '<div class="calFields"><label>본척 <select data-scale="main" aria-label="본척 눈금 (mm)"></select> mm</label>' +
+    '<label>아들자 <select data-scale="sub" aria-label="아들자 눈금 번호"></select> 번</label></div>' +
+    '<p>고른 두 눈금으로 측정값을 말한 뒤 확인하세요.</p>' +
+    '<div class="row"><button class="btn btn-primary" data-check disabled>두 눈금 확인</button>' +
+    '<button class="btn" data-back>개인 눈금 문제로 돌아가기</button></div>' +
+    '<p class="explain" role="status" hidden></p></div></section>');
+  v.innerHTML=''; v.appendChild(card);
+  const cv = card.querySelector('canvas'), box = card.querySelector('.scaleBox');
+  const check = card.querySelector('[data-check]'), status = card.querySelector('[role="status"]');
+  const fields = {main:card.querySelector('[data-scale="main"]'), sub:card.querySelector('[data-scale="sub"]')};
+  const paint = ()=>drawCaliper(cv, value, false, 42, marks);
+  const ruler = paint();
+  box.scrollLeft = Math.max(0, ruler.zero - 2.5*ruler.pitch);
+  let done = false;
+  function selectMark(key, number){
+    if(done) return;
+    marks[key] = number;
+    fields[key].value = number === null ? '' : String(number);
+    check.disabled = marks.main === null || marks.sub === null;
+    status.hidden = true;
+    paint();
+  }
+  for(const key of ['main','sub']){
+    const field = fields[key];
+    field.add(new Option('선택', ''));
+    for(let i=0;i<=(key==='main'?ruler.max:19);i++) field.add(new Option(String(i),String(i)));
+    field.onchange = ()=>selectMark(key, field.value === '' ? null : Number(field.value));
+  }
+  cv.onclick = e=>{
+    const rect = cv.getBoundingClientRect();
+    const x = (e.clientX-rect.left)*cv.clientWidth/rect.width;
+    const y = (e.clientY-rect.top)*cv.clientHeight/rect.height;
+    if(y < ruler.seam-36 || y > ruler.seam+40) return;
+    const main = y < ruler.seam;
+    const n = Math.round((x-(main?ruler.start:ruler.zero))/(ruler.pitch*(main?1:.95)));
+    if(n>=0 && n<=(main?ruler.max:19)) selectMark(main?'main':'sub', n);
+  };
+  check.onclick = ()=>{
+    if(done) return caliperPair(v, (round+1)%values.length);
+    const mainOK = marks.main === base, subOK = marks.sub === match;
+    status.hidden = false;
+    if(mainOK && subOK){
+      done = true;
+      fields.main.disabled = fields.sub.disabled = true;
+      cv.classList.add('finished'); status.classList.add('matched');
+      status.textContent = '✓ 두 눈금이 맞습니다. '+base+' mm + '+match+' × 0.05 mm = '+f2(value)+' mm입니다.';
+      check.textContent = '역할 바꿔 다음 눈금';
+    } else {
+      status.textContent = (mainOK ? '본척은 맞습니다. ' : '아들자 0까지 지나온 마지막 본척 눈금을 다시 보세요. ') +
+        (subOK ? '아들자는 맞습니다.' : '아들자와 본척의 선이 끊김 없이 이어지는 곳을 다시 찾아보세요.');
+    }
+  };
+  card.querySelector('[data-back]').onclick = ()=>drawGauge(v);
+}
+
 function drawGauge(v){
   const r = quiz.list[quiz.i], isCal = r.kind==='cal';
   v.innerHTML = '';
@@ -1999,19 +2084,22 @@ function drawGauge(v){
              : '딤블 끝 → 슬리브 눈금(위 1mm · 아래 0.5mm), 기준선에 맞은 딤블 눈금 → 0.01mm 자리') + '</div>' +
     '<div class="scaleBox" id="sbox"></div>' +
     '<div class="row" style="margin:8px 0 12px"><button class="btn" id="zbtn">🔍 확대</button>' +
-      '<span class="muted">최소 눈금 '+(isCal?'0.05mm':'0.01mm')+'</span></div>' +
+      '<span class="muted">최소 눈금 '+(isCal?'0.05mm':'0.01mm')+'</span>' +
+      '<button class="btn" id="pairCal">짝과 캘리퍼스 눈금 짚기</button></div>' +
     '<div id="chs"></div><div id="exp"></div></div>');
   v.appendChild(card);
 
   const paint = ()=>{
     const box = card.querySelector('#sbox'); box.innerHTML='';
     const cv = document.createElement('canvas'); box.appendChild(cv);
-    if(isCal) drawCaliper(cv, r.v, false, quiz.zoom?46:30);
-    else      drawMic(cv, r.v, false, quiz.zoom?34:22);
+    if(isCal) drawCaliper(cv, r.v, !!r.answered, quiz.zoom?46:30);
+    else      drawMic(cv, r.v, !!r.answered, quiz.zoom?34:22);
   };
   paint();
   card.querySelector('#zbtn').onclick = ()=>{ quiz.zoom = !quiz.zoom; paint();
     card.querySelector('#zbtn').textContent = quiz.zoom ? '🔍 원래대로' : '🔍 확대'; };
+  card.querySelector('#zbtn').textContent = quiz.zoom ? '🔍 원래대로' : '🔍 확대';
+  card.querySelector('#pairCal').onclick = ()=>caliperPair(v);
 
   if(!r.ch) r.ch = gaugeChoices(r);
   const chs = card.querySelector('#chs');
@@ -2023,6 +2111,9 @@ function drawGauge(v){
 }
 
 function pickGauge(v, idx, btn, r, card){
+  if(r.answered) return;
+  r.answered = true;
+  card.querySelector('#pairCal').disabled = true;
   const ansIdx = r.ch.indexOf(f2(r.v)), ok = idx === ansIdx;
   quiz.picks.push({ kind:r.kind, v:r.v, pick:r.ch[idx], ok });
   if(ok){ quiz.correct++; quiz.combo++; quiz.best = Math.max(quiz.best, quiz.combo); }
