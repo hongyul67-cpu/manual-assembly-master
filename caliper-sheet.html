@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>캘리퍼스 실측 기록지 · 기계수동조립</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f1;color:#162e32;font:1rem/1.5 system-ui,"맑은 고딕",sans-serif}
+nav,main{width:min(100%,760px);margin:0 auto;padding:20px}nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+button{background:#165b53;color:white;border:0;border-radius:5px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+a{color:#165b53}main{background:white;border-top:5px solid #165b53;margin-bottom:24px}h1{font-size:1.8rem;margin:0}h2{font-size:1.17rem;margin:20px 0 6px}p{margin:5px 0}
+.identity,.kit{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.line{border-bottom:1px solid #536163;display:inline-block;min-width:4em}.wide{min-width:7em}
+.sketch{height:90px;border:1px solid #77898b;margin:8px 0}table{border-collapse:collapse;width:100%;table-layout:fixed;margin:8px 0}td,th{border:1px solid #718386;padding:5px;text-align:center}th{font-weight:650}tbody th{text-align:left;width:46%}thead th:first-child{width:46%}td{height:35px}
+.ruled{height:35px;border-bottom:1px solid #8d9b9c}footer{margin-top:12px;font-size:.85em}
+@page{size:A4 portrait;margin:14mm 16mm}
+@media(max-width:450px){main,nav{padding:12px}td,th{font-size:.9rem}.identity{gap:8px}}
+@media print{body{background:white;color:black;font-size:11pt}nav{display:none}main{width:auto;margin:0;padding:0;border-top:2pt solid black}h1{margin-top:3mm}h2{margin-top:6mm}.sketch{height:37mm}td{height:11mm}.ruled{height:12mm}section{break-inside:avoid}}
+</style></head><body>
+<nav><a href="index.html">기계수동조립 마스터</a><button type="button" onclick="window.print()">A4 한 장 인쇄</button></nav>
+<main><h1>캘리퍼스 실측 기록지</h1>
+<div class="identity"><span>반 <i class="line"></i></span><span>측정자 A <i class="line wide"></i></span><span>측정자 B <i class="line wide"></i></span></div>
+<section><h2>1. 같은 곳을 잴 준비</h2>
+<p>선생님이 정한 부품을 간단히 그리고, 외측 측정면이 닿을 두 곳을 화살표로 표시하세요.</p>
+<div class="kit"><span>부품명 <i class="line wide"></i></span><span>재는 치수 <i class="line wide"></i></span></div>
+<div class="sketch"></div>
+<p>외측 측정면을 깨끗이 닦고 가볍게 닫았을 때 두 0선이 일치하는지 확인하세요. 일치하지 않으면 선생님께 알려 주세요.</p>
+</section><section><h2>2. 같은 부품을 두 번 재기</h2>
+<p>눈금식 버니어 캘리퍼스로 A가 먼저 잽니다. 기구를 부품에서 뗀 뒤 B가 같은 위치를 다시 재고, 두 값은 각자 기록한 뒤 비교하세요.</p>
+<table aria-label="짝별 측정 결과"><thead><tr><th scope="col">읽을 항목</th><th scope="col">측정자 A</th><th scope="col">측정자 B</th></tr></thead><tbody>
+<tr><th scope="row">기구에 표시된 최소 읽음값 (mm)</th><td></td><td></td></tr>
+<tr><th scope="row">아들자 0의 위치에서 읽은 본척값 (mm)</th><td></td><td></td></tr>
+<tr><th scope="row">본척과 일치한 아들자 눈금 번호</th><td></td><td></td></tr>
+<tr><th scope="row">읽은 측정값 (mm)</th><td></td><td></td></tr>
+</tbody></table>
+<p>읽은 값 = 본척값 + (일치한 아들자 눈금 번호 × 최소 읽음값). 눈금 번호는 아들자 0부터 짧은 눈금까지 한 칸씩 셉니다.</p>
+</section><section><h2>3. 두 값의 차이 설명하기</h2>
+<p>큰 값 − 작은 값 = <i class="line"></i> mm</p>
+<p>두 값이 같다면 어떤 조건을 같게 맞췄나요? 다르다면 측정 위치, 기구의 기울기, 읽은 눈금 중 무엇부터 다시 확인할까요?</p>
+<div class="ruled"></div><div class="ruled"></div>
+</section></main></body></html>
