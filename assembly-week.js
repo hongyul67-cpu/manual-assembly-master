@@ -176,6 +176,26 @@
   function start() {
     document.querySelectorAll('[data-caliper]').forEach(function (e) { e.innerHTML = caliper(+e.getAttribute('data-caliper'), e.hasAttribute('data-show')); });
     document.querySelectorAll('[data-mic]').forEach(function (e) { e.innerHTML = mic(+e.getAttribute('data-mic'), e.hasAttribute('data-show')); });
+    const slides=[...document.querySelectorAll('#slides article.slide')];
+    if (slides.length) {
+      const script=document.createElement('script');
+      script.src=location.protocol==='file:'?'../links/slide-activity.js':'https://hongyul67-cpu.github.io/links/slide-activity.js';
+      script.onload=()=>{
+        for (const slide of slides) {
+          const week=Number(slide.querySelector('small').textContent.match(/(\d+)주/)[1]);
+          const module=week<6?1:week<12?2:3;
+          const url=new URL(location.href);url.searchParams.set('w',week);url.searchParams.delete('activity');url.hash='slides';
+          const question=slide.querySelector('.prompt') || slide.querySelector('p:last-child');
+          const items=[{label:week+'주 도면·기록에 적용하는 짝 실습',url:'handout/class-w'+String(week).padStart(2,'0')+'.html#practice'},
+            {label:'기초·심화 보충지 · '+module+'단원',url:'handout/m'+module+'-plus.html'}];
+          if(window.SlideActivity.mount({key:'assembly/'+location.pathname.split('/').pop()+'/'+week,
+            title:slide.querySelector('h3').textContent,source:[...slide.children].filter(s=>!['SMALL','H3'].includes(s.tagName)),
+            questions:[question.textContent,'그 판단의 근거로 짚은 도면의 위치나 시범의 값·단위를 쓰세요.'],
+            anchor:slide,where:'beforeend',url:url.href,current:!slide.hidden,items}))return;
+        }
+      };
+      document.head.append(script);
+    }
     document.querySelectorAll('[data-practice]').forEach(practice);
     if (location.hash === '#practice') { var p = document.getElementById('practice'); if (p) setTimeout(function () { p.scrollIntoView(); }, 60); }
   }
