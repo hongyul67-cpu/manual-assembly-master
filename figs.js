@@ -152,7 +152,7 @@ var FIGS = (function () {
       s += arrow(425, 96, 425, 142, { c: C.red, w: 1.4, head: 9, both: 1 }) + t(431, 119, 'Rmax', { a: 's', size: 14, b: 1, c: C.red });
       s += callout(33, 120, 40, 62, '중심선', { a: 's', c: C.blue, tc: C.blue, b: 1, ans: 1 });
       s += callout(180, 107, 200, 50, '색칠한 높이의 평균 = Ra', { a: 's', c: C.blue, ans: 1 });
-      s += t(240, 214, '다듬질 기호가 없는 면 = 가공하지 않은 면', { a: 'm', size: 14, c: C.sub });
+      s += t(240, 214, '개별 기호가 없으면 공통 지시와 주기를 확인', { a: 'm', size: 14, c: C.sub });
       return F.svg(480, 234, s);
     } },
 
@@ -226,7 +226,7 @@ var FIGS = (function () {
     } },
 
   micrange: { cards: ['마이크로미터의 종류와 측정 범위'],
-    cap: '마이크로미터 하나가 재는 범위는 25 mm — 그래서 0~25, 25~50, 50~75 mm 처럼 여러 개를 갖춘다',
+    cap: '외측 마이크로미터의 예 · 한 구간은 25 mm — 그래서 0~25, 25~50, 50~75 mm 처럼 여러 개를 갖춘다',
     draw: function () {
       function X(mm) { return 70 + mm * 4.4; }
       var s = '';
@@ -278,14 +278,14 @@ var FIGS = (function () {
 
   /* ─────────── 4단원 공차와 끼워맞춤 ─────────── */
   itband: { cards: ['IT 기본 공차'],
-    cap: 'IT 등급을 어디에 쓰는가 — 구멍은 축보다 한 등급 위, 숫자가 클수록 공차가 크다',
+    cap: 'IT 등급을 어디에 쓰는가 — 예시에서 구멍의 등급 번호가 1만큼 큼, 숫자가 클수록 공차가 크다',
     draw: function () {
       function X(i) { return 92 + i * 19; }       /* i: 0=IT01, 1=IT0, k+1=ITk */
       function bar(a, b, y, fill, c, txt) {
         var x1 = X(a + 1) - 9, x2 = X(b + 1) + 9;
         return box(x1, y, x2 - x1, 38, { fill: fill, c: c, r: 4 }) + t((x1 + x2) / 2, y + 19, txt, { a: 'm', size: 13, b: 1, halo: false });
       }
-      var s = t(240, 22, '구멍은 축보다 한 등급 위 (축 IT5 → 구멍 IT6)', { a: 'm', size: 14, b: 1, c: C.orange });
+      var s = t(240, 22, '예시에서 구멍의 등급 번호가 1만큼 큼 (축 IT5 → 구멍 IT6)', { a: 'm', size: 14, b: 1, c: C.orange });
       s += t(46, 67, '구멍', { a: 'm', b: 1 }) + t(46, 121, '축', { a: 'm', b: 1 });
       s += bar(1, 5, 48, C.purpleL, C.purple, '게이지\nIT1~5') + bar(6, 10, 48, C.blueL, C.blue, '끼워맞춤\nIT6~10') + bar(11, 18, 48, C.grayL, C.sub, '끼워맞춤 이외\nIT11~18');
       s += bar(1, 4, 102, C.purpleL, C.purple, '게이지\nIT1~4') + bar(5, 9, 102, C.blueL, C.blue, '끼워맞춤\nIT5~9') + bar(10, 18, 102, C.grayL, C.sub, '끼워맞춤 이외\nIT10~18');
@@ -304,8 +304,8 @@ var FIGS = (function () {
     cap: '구멍(파랑)과 축(주황)의 공차역 — 축이 늘 작으면 헐거운, 겹치면 중간, 늘 크면 억지 끼워맞춤 (모양만 보인 개념 그림)',
     draw: function () {
       var s = line(60, 150, 470, 150, { w: 1.2, dash: '6 4' }) + t(8, 150, '기준선', { a: 's', size: 13, c: C.sub });
-      var col = [[105, '헐거운', 165, 200, '항상 틈새', '상대운동 · 쉬운 조립'],
-                 [250, '중간', 128, 172, '틈새 또는 죔새', '베어링 · 선택 조립'],
+      var col = [[105, '헐거운', 165, 200, '최소 틈새 ≥ 0', '상대운동 · 쉬운 조립'],
+                 [250, '중간', 128, 172, '틈새 또는 죔새', '조합에 따라 다름'],
                  [395, '억지', 70, 100, '항상 죔새', '영구 조립 · 동력 전달']];
       col.forEach(function (k) {
         var c = k[0];
@@ -384,13 +384,13 @@ var FIGS = (function () {
     } },
 
   roller: { cards: ['베어링의 종류와 구조'],
-    cap: '롤러 베어링 셋(위쪽 반 단면) — 원통은 레디얼만, 원뿔은 레디얼과 스러스트를 동시에 받는다',
+    cap: '롤러 베어링 셋(위쪽 반 단면) — NU형은 레디얼만, 원뿔은 레디얼과 스러스트를 동시에 받는다',
     draw: function () {
       var s = divider(162, 14, 240) + divider(318, 14, 240);
       function radial(c, top) { return arrow(c, top - 36, c, top - 4, { c: C.red, w: 2.4, head: 11 }); }
       /* 원통 */
       var c = 84;
-      s += t(c, 26, '원통 롤러', { a: 'm', b: 1, size: 16, ans: 1 });
+      s += t(c, 26, 'NU형 원통 롤러', { a: 'm', b: 1, size: 16, ans: 1 });
       s += box(c - 42, 96, 84, 16, { fill: C.grayL, r: 1 }) + box(c - 26, 112, 52, 34, { fill: C.blueL, c: C.blue, r: 2 }) + box(c - 42, 146, 84, 16, { fill: C.grayL, r: 1 });
       s += radial(c, 96) + arrow(c + 72, 154, c + 46, 154, { c: C.sub, w: 2, head: 10 }) + t(c + 60, 138, '✕', { a: 'm', b: 1, size: 16, c: C.red });
       s += line(c - 50, 184, c + 50, 184, { c: C.sub, w: 1, dash: 'center' });
@@ -457,8 +457,8 @@ var FIGS = (function () {
     } },
 
   /* ─────────── 6단원 조립 후 점검 ─────────── */
-  torque: { cards: ['조립한 뒤 손으로 먼저 확인하는 것'],
-    cap: '축을 손으로 천천히 돌려 본다 — 정상이면 회전 토크가 고르고, 조립 불량이면 도중에 걸린다 (모양만 보인 개념 그림)',
+  torque: { cards: ['시운전 전 무동력 검사 기록'],
+    cap: '교사의 무동력 검사 기록을 본다 — 정상이면 회전 토크가 고르고, 조립 불량이면 도중에 걸린다 (모양만 보인 개념 그림)',
     draw: function () {
       var s = arrow(60, 200, 450, 200, { w: 1.6 }) + arrow(60, 200, 60, 44, { w: 1.6 });
       s += t(70, 40, '손에 걸리는 힘 (회전 토크)', { a: 's', size: 14 }) + t(450, 222, '축을 돌린 각도 →', { a: 'e', size: 14 });

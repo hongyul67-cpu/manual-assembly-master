@@ -30,7 +30,7 @@
 <label>순서 초안의 문제와 수정안<textarea name="order" placeholder="어느 부품이 어느 방향의 접근을 막는지 짚고 품번을 넣어 순서를 다시 쓰세요." maxlength="600" required></textarea></label>
 <label>짝과 검토한 뒤 점검할 곳<textarea name="check" placeholder="수정한 순서에서 맞닿는 면, 체결부, 덮개 중 두 곳을 언제 어떻게 확인할지 적으세요." maxlength="600" required></textarea></label>
 <button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 답안 파일 한 개를 선생님이 안내한 곳에 제출하세요.</p></form><p><a href="caliper-sheet.html">다음 3~5차시 · 캘리퍼스 실측 비교</a></p></section></main>
-<script src="assembly-week.js"></script>
+<script src="assembly-week.js?v=20261216"></script>
 <script>
 /* 유인물 단추는 지금 주(?w=N)의 유인물을 연다 */
 (()=>{const w=+new URLSearchParams(location.search).get("w"),a=document.querySelector('a[href^="handout/w"]');if(a&&w>=1&&w<=5)a.href="handout/w"+String(w).padStart(2,"0")+".html"})();
