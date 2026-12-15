@@ -1432,7 +1432,7 @@ function doneOrder(v, r, card){
 
 /* ════════════════ 게임 ④ 기호 고르기 ════════════════
      한 판에 10라운드. 절반은 기호를 보고 이름을 고르고, 절반은 이름을 보고 기호를 고릅니다.
-     ⚠ 오답 보기는 반드시 같은 무리에서만 뽑습니다 — 무리가 다르면 눈으로도 답이 보이기 때문입니다.
+     오답은 같은 무리를 먼저 쓰고 부족하면 이웃 무리에서 보충합니다.
      ⚠ 발문·힌트에 정답을 쓰지 않습니다. 채점은 라운드마다 한 번뿐입니다. */
 const SYMROUNDS = 10;
 
@@ -1488,7 +1488,7 @@ function drawSym(v){
     card = el('<div class="card">' + head +
       '<div class="qtext">이 기호가 나타내는 기기의 이름은?</div>' +
       '<div class="symStage">'+SYM[r.name]+'</div>' +
-      '<div class="hintbar">같은 무리 안에서 고릅니다. 몸통이 아니라 <b>안에 무엇이 그려져 있는지</b>를 보세요.</div>' +
+      '<div class="hintbar">바깥 모양과 안쪽 표시, 관로와 화살표 방향을 함께 살펴보세요.</div>' +
       '<div id="chs"></div><div id="exp"></div></div>');
     v.appendChild(card);
     const chs = card.querySelector('#chs');
@@ -1500,7 +1500,7 @@ function drawSym(v){
   } else {
     card = el('<div class="card">' + head +
       '<div class="qtext"><b>'+r.name+'</b>의 기호로 옳은 것은?</div>' +
-      '<div class="hintbar">네 개 모두 같은 무리의 기호입니다. 다른 곳을 찾아 견주어 보세요.</div>' +
+      '<div class="hintbar">보기의 몸통 모양과 내부 표시, 연결부를 비교하세요.</div>' +
       '<div class="symGrid pick" id="sg"></div><div id="exp"></div></div>');
     v.appendChild(card);
     const sg = card.querySelector('#sg');
@@ -1816,7 +1816,7 @@ window.addEventListener('DOMContentLoaded',()=>{const target=new URLSearchParams
 
 <!-- 수업 슬라이드 — 원고(lesson.js) 는 이 저장소 것, 화면(board-pro.js) 은 links 의 공용 파일이다.
      뷰어를 이 저장소로 복사하지 않는다. 고칠 일이 생기면 links 하나만 고친다. -->
-<script src="lesson.js?v=20261216"></script>
+<script src="lesson.js?v=20261216b"></script>
 
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 
