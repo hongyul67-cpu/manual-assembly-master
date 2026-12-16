@@ -648,6 +648,321 @@
     document.querySelectorAll('[data-mic]').forEach(function (e) { e.innerHTML = mic(+e.getAttribute('data-mic'), e.hasAttribute('data-show')); });
     const slides=[...document.querySelectorAll('#slides article.slide')];
     if (slides.length) {
+  function addRecap(anchor,questions,why) {
+    const review=document.createElement('section');
+    review.className='step-recap';
+    const d=document.createElement('details');
+    const hint=document.createElement('details');
+    function node(tag,value) {
+      const n=document.createElement(tag);
+      n.textContent=value;
+      return n;
+    }
+    d.append(node('summary','같이 복습하자'));
+    for (const q of new Set(questions)) d.append(node('p', q));
+    hint.append(node('summary','근거 보기'),node('p',why));
+    d.ontoggle=()=>{ if(!d.open)hint.open=false; };
+    d.append(hint);review.append(d);anchor.before(review);
+  }
+  const recapStyle=document.createElement('style');
+  recapStyle.textContent='.step-recap{padding:10px 14px;margin:.8em 0;border-radius:12px;background:#f4fafa;color:#143742;border:1px solid #a0c6c8;text-align:left;overflow-wrap:anywhere}.step-recap summary{font-weight:750;line-height:1.65;cursor:pointer;padding:.55rem;color:#14545a}.step-recap details details{border-top:1px solid #a0c6c8}.step-recap p{font-size:1rem;color:#173c47;line-height:1.6}.step-recap summary:focus-visible{outline:2px solid #087d84}';
+  document.head.append(recapStyle);
+      const recapAnswers=["1번 받침대 본체, 2번 베어링 보스, 5번 볼 베어링, 6번 육각 볼트입니다. 왼쪽과 오른쪽의 같은 부품은 품번이 같습니다. 볼트는 앞에서 두 개만 보여도 한 조에는 네 개가 필요합니다.", "볼트만으로 높이를 정할 수 없습니다. 그림에서 평판 밑면이 닿는 평행대 윗면이 높이 기준이고, 고정 조는 옆 위치를 정하며 움직이는 조는 평판을 누릅니다.", "서로의 통로가 열려 있고 위치 결정과 공구 접근 등 다른 선행 조건도 없다면 바꿀 수 있습니다. 이 볼펜 모형은 앞통을 먼저 닫으면 심과 스프링이 들어갈 앞쪽이 막혀 순서를 바꿀 수 없습니다.", "이 모의 시연은 덮개 위에서 나사 축을 따라 아래로 접근했습니다. 십자 홈에 끝이 닿고 손잡이를 돌리는 동안 간섭이 없었으므로 이 공구의 회전 공간은 충분합니다.", "수정한 카드 순서에서 볼트를 조일 때 스패너 자리가 열려 있는지 먼저 봅니다. 풀리를 놓은 다음에는 축이 걸림 없이 회전하는지도 확인 항목으로 남깁니다.", "끝으로만 집으면 접촉이 불안정해 기울기나 힘의 영향을 받기 쉽습니다. 그림의 외측 측정면 안쪽에서 축과 본척이 직각을 이루는 경우와 비교합니다. 오차 방향은 이 정보만으로 정할 수 없습니다.", "닫았을 때 0.05 mm 크게 읽히므로 보정량은 −0.05 mm입니다. 기록상 20.05 − 0.05 = 20.00 mm입니다. 실제 수업에서는 영점 이상을 기록해 알리고 다른 기구로 다시 확인합니다.", "0선 다음부터 여덟 번째 눈금입니다. 숫자 4는 0.40 mm이고 한 눈금이 0.05 mm이므로 0.40 ÷ 0.05 = 8입니다.", "같은 조건이 아닙니다. 가는 왼쪽 끝에서 5 mm 떨어진 같은 자리여도 0°와 90°는 서로 다른 방향입니다. 0°로 반복한 값끼리 비교하고 90° 값은 따로 기록합니다.", "일치만으로 정확하다고 판단할 수 없습니다. 두 사람 모두 같은 영점 오차를 놓치면 같은 값이 나올 수 있습니다. 시범의 두 값은 6.10 − 6.05 = 0.05 mm로 한 눈금 차이입니다.", "12번 보스의 처음 값 10.00과 10.20 mm, 버가 걸린 위치, 끝에서 3 mm 안쪽으로 옮긴 조건, 다시 잰 10.00과 10.05 mm를 함께 남깁니다. 차이는 0.20 mm에서 0.05 mm로 줄었습니다.", "주어진 판정 규칙에서는 기록값을 그대로 29.98~30.04 mm와 비교합니다. 30.044 mm는 상한보다 0.004 mm 크므로 30.04 mm로 반올림해 합격으로 바꿀 수 없습니다.", "틈새가 가장 작아집니다. 가장 작은 구멍 10.000 mm에서 가장 큰 핀 9.995 mm를 빼면 지름 틈새는 0.005 mm입니다. 반대 조합의 최대 틈새는 10.015 − 9.986 = 0.029 mm입니다.", "가의 최소 틈새는 20.000 − 19.995 = 0.005 mm이고 최대는 20.030 − 19.975 = 0.055 mm입니다. 틈새가 있어 청소할 때 롤러를 빼기 쉽습니다. 운전 중에는 축과 함께 돌도록 멈춤나사가 상대 회전을 막습니다.", "맞닿은 뒤 가려지는 면은 조립하기 직전에 위치와 상태를 남깁니다. 가의 바닥 밑면은 미리 보고, 조립 뒤에는 같은 받침대 앞뒤에서 0.05 mm 틈새 게이지가 들어가는지 대조합니다.", "5번은 두 구멍 지름이 범위 안인데도 흔들림 0.45 mm가 기준 0.30 mm를 넘고 한 바퀴에 한 번 걸립니다. 오른쪽 바닥 앞에 0.05 mm 게이지가 들어간 기록을 바탕으로 기준면 접촉과 축 정렬을 더 확인합니다. 원인은 아직 확정할 수 없습니다.", "가운데 한 곳이라는 기록만으로는 방향과 기준면 접촉을 재현하기 어렵습니다. R-6의 H1과 S1에 측정 위치·방향을 표시하고 20.025 − 19.983 = 0.042 mm를 남깁니다. H2는 상한 20.030 mm를 0.004 mm 넘습니다. 걸린 각도와 기준면 접촉도 따로 기록합니다."];
+      const samples={
+  "1": [
+    "RB-20 부품 목록 일부",
+    [
+      "품명",
+      "규격",
+      "한 조 수량"
+    ],
+    [
+      "받침대 본체",
+      "바닥 100 × 60 mm",
+      "2"
+    ],
+    [
+      "베어링 보스",
+      "Ø70 mm",
+      "2"
+    ],
+    [
+      "롤러",
+      "Ø60 mm",
+      "1"
+    ],
+    [
+      "볼 베어링",
+      "6204",
+      "2"
+    ],
+    [
+      "육각 볼트",
+      "M10 × 25",
+      "4"
+    ]
+  ],
+  "4": [
+    "응용 · 덮개를 옆에서 본 모의 시연",
+    [
+      "살핀 곳",
+      "관찰 기록"
+    ],
+    [
+      "덮개 윗면",
+      "십자 홈 나사 4개의 축이 수직"
+    ],
+    [
+      "공구 끝",
+      "위에서 ↓ 십자 홈까지 내려감"
+    ],
+    [
+      "손잡이",
+      "돌리는 동안 주위 벽에 닿지 않음"
+    ]
+  ],
+  "5": [
+    "풀리 조립 모의 카드",
+    [
+      "구분",
+      "기록"
+    ],
+    [
+      "처음",
+      "풀리를 먼저 놓자 스패너가 볼트에 닿지 않음"
+    ],
+    [
+      "수정",
+      "볼트 조이기 → 풀리 놓기"
+    ],
+    [
+      "기능 요구",
+      "축이 걸리지 않고 회전"
+    ]
+  ],
+  "7": [
+    "그림은 영점이 맞는 예 · C-03은 별도 기록",
+    [
+      "기구",
+      "닫았을 때",
+      "측정 기록"
+    ],
+    [
+      "C-03",
+      "+0.05 mm",
+      "20.05 mm"
+    ]
+  ],
+  "9": [
+    "같은 자리에서의 두 상황",
+    [
+      "기록",
+      "첫 방향",
+      "둘째 방향"
+    ],
+    [
+      "가 · 시범",
+      "0°",
+      "0°"
+    ],
+    [
+      "가 · 비교",
+      "0°",
+      "90°"
+    ]
+  ],
+  "10": [
+    "11번 바닥 두께 · 최소 읽음값 0.05 mm",
+    [
+      "측정자",
+      "본척",
+      "맞은 눈금"
+    ],
+    [
+      "A",
+      "6 mm",
+      "1번째"
+    ],
+    [
+      "B",
+      "6 mm",
+      "2번째"
+    ]
+  ],
+  "11": [
+    "12번 보스 길이 · 단위 mm",
+    [
+      "조건",
+      "A",
+      "B"
+    ],
+    [
+      "끝에서 B의 측정면이 버에 걸림",
+      "10.00",
+      "10.20"
+    ],
+    [
+      "끝에서 3 mm 안쪽으로 옮김",
+      "10.00",
+      "10.05"
+    ]
+  ],
+  "12": [
+    "응용 · 기록된 값을 그대로 판정",
+    [
+      "기준 치수",
+      "허용차",
+      "기록값"
+    ],
+    [
+      "30.00 mm",
+      "−0.02 ~ +0.04 mm",
+      "30.044 mm"
+    ]
+  ],
+  "14": [
+    "가 · 롤러와 축의 사용 조건",
+    [
+      "항목",
+      "범위와 요구"
+    ],
+    [
+      "구멍 지름",
+      "20.000 ~ 20.030 mm"
+    ],
+    [
+      "축 지름",
+      "19.975 ~ 19.995 mm"
+    ],
+    [
+      "청소할 때",
+      "손으로 분리"
+    ],
+    [
+      "사용할 때",
+      "롤러와 축이 함께 회전"
+    ]
+  ],
+  "16": [
+    "5번 교체 후 가상 기록 · 단위 mm",
+    [
+      "항목",
+      "기준",
+      "관찰"
+    ],
+    [
+      "좌우 구멍",
+      "47.000 ~ 47.025",
+      "47.010 / 47.008"
+    ],
+    [
+      "흔들림",
+      "0.30 이하",
+      "0.45"
+    ],
+    [
+      "회전",
+      "걸림 없음",
+      "한 바퀴에 한 번 걸림"
+    ],
+    [
+      "오른쪽 바닥 앞",
+      "접촉 확인",
+      "0.05 게이지 들어감"
+    ]
+  ],
+  "17": [
+    "R-6 · 조립 전후 모의 기록",
+    [
+      "항목",
+      "기준 또는 기록"
+    ],
+    [
+      "구멍 허용 범위",
+      "20.000 ~ 20.030 mm"
+    ],
+    [
+      "축 허용 범위",
+      "19.975 ~ 19.995 mm"
+    ],
+    [
+      "구멍",
+      "H1 가운데 한 곳 20.025 mm · H2 20.034 mm"
+    ],
+    [
+      "축",
+      "S1 가운데 한 곳 19.983 mm"
+    ],
+    [
+      "조립 뒤",
+      "H1과 S1 조립 후 한 바퀴마다 같은 각도에서 한 번 걸림"
+    ],
+    [
+      "기준면 접촉",
+      "기록 없음"
+    ]
+  ]
+};
+      function supply(slide,week) {
+        const before=slide.querySelector('.demo');
+        const sample=samples[week];
+        if (week===9) {
+          before.innerHTML=before.innerHTML.replace('한 눈금 차이, 한 번 더 잽니다.', '한 눈금 차이입니다. 이 사례는 비교 연습을 위해 한 번 더 관찰합니다.');
+        }
+        if (week===16) {
+          before.innerHTML=before.innerHTML.replace('치수로 설명됨.', '구멍 치수 초과가 한 가지 원인일 수 있습니다.');
+        }
+        if (week===8) {
+          const figure=document.createElement('figure');
+          figure.className='aw-ruler';
+          figure.innerHTML=caliper(23.45,false);
+          const cap=document.createElement('figcaption');
+          cap.textContent='아들자 눈금 · 위는 본척, 아래는 아들자입니다. 0 다음 칸부터 세어 보세요.';
+          figure.appendChild(cap);
+          before.before(figure);
+        }
+        if (!sample) return;
+        const table=document.createElement('table');
+        table.className='aw-observe';
+        table.createCaption().textContent=sample[0];
+        sample.slice(1).forEach((cells,i)=>{
+          const row=table.insertRow();
+          cells.forEach(value=>{
+            const el=document.createElement(i?'td':'th');
+            el.textContent=value;
+            row.appendChild(el);
+          });
+        });
+        before.before(table);
+      }
+      recapStyle.textContent+=`
+      .slide .prompt[hidden]{display:none!important}
+      .aw-observe{background:white;color:#142d3b;border-collapse:collapse;width:100%;margin:.8rem 0;font-size:1rem;line-height:1.45}
+      .aw-observe caption{color:#143742;text-align:left;padding:.4em 0;font-weight:700}
+      .aw-observe :is(th,td){border:1px solid #84999c;background:white;color:#142d3b;padding:.4em;text-align:left;overflow-wrap:anywhere}
+      .aw-observe th{background:#dbeeea}
+      .aw-ruler{margin:.7em 0;overflow:auto}
+      .aw-ruler svg{width:100%;min-width:555px;height:auto}
+      #slide-activity-record :is(section,figure){min-width:0;max-width:100%;overflow-wrap:anywhere}
+      @media screen and (max-width:600px){
+        body.slide-activity-page #slide-activity-record{padding:.3rem}
+        body.slide-activity-page #slide-activity-record section{padding:.55em}
+        .aw-observe :is(th,td){font-size:.88rem;padding:.25em;word-break:normal}
+        #slides figure,#slide-activity-record figure{margin:.5em auto;overflow-x:auto}
+      }
+      @media print{
+        .step-recap{display:none!important}
+        body.slide-activity-page #slide-activity-record{padding:0;margin:0;font:10pt/1.3 "Malgun Gothic",sans-serif}
+        body.slide-activity-page #slide-activity-record section{margin:2mm auto;padding:2mm}
+        body.slide-activity-page #slide-activity-record h1{margin:0 0 2mm;font-size:15pt}
+        body.slide-activity-page #slide-activity-record p{margin:1mm 0}
+        body.slide-activity-page #slide-activity-record figure{display:block!important;margin:1mm auto;overflow:visible}
+        body.slide-activity-page #slide-activity-record svg{display:block;min-width:0!important;max-width:100%;max-height:82mm;margin:0 auto}
+        body.slide-activity-page #slide-activity-record .aw-observe{margin:1mm auto;font-size:10pt}
+        body.slide-activity-page #slide-activity-record .aw-observe :is(th,td){padding:.6mm 1mm}
+      }`;
+      const reset=new MutationObserver(entries=>{for(const {target} of entries) if(target.hidden)target.querySelectorAll('.step-recap details[open]').forEach(e=>e.open=false);});
+      slides.forEach(sl=>reset.observe(sl,{attributes:true,attributeFilter:['hidden']}));
       const script=document.createElement('script');
       script.src=location.protocol==='file:'?'../links/slide-activity.js':'https://hongyul67-cpu.github.io/links/slide-activity.js';
       script.onload=()=>{
@@ -656,10 +971,15 @@
           const module=week<6?1:week<12?2:3;
           const url=new URL(location.href);url.searchParams.set('w',week);url.searchParams.delete('activity');url.hash='slides';
           const question=slide.querySelector('.prompt') || slide.querySelector('p:last-child');
-          const items=[{label:week+'주 도면·기록에 적용하는 짝 실습',url:'handout/class-w'+String(week).padStart(2,'0')+'.html#practice'},
-            {label:'기초·심화 보충지 · '+module+'단원',url:'handout/m'+module+'-plus.html'}];
+          const items=[{label:'응용 · '+week+'주 유인물',url:'handout/w'+String(week).padStart(2,'0')+'.html'},
+            {label:'응용 · '+week+'주 도면·기록에 적용하는 짝 실습',url:'handout/class-w'+String(week).padStart(2,'0')+'.html#practice'},
+            {label:'응용 · 기초·심화 보충지 · '+module+'단원',url:'handout/m'+module+'-plus.html'}];
+          supply(slide,week);
+          question.hidden=true;
+          const marker=document.createElement('span');slide.append(marker);
+          addRecap(marker,[question.textContent],recapAnswers[week-1]);marker.remove();
           if(window.SlideActivity.mount({key:'assembly/'+location.pathname.split('/').pop()+'/'+week,
-            title:slide.querySelector('h3').textContent,source:[...slide.children].filter(s=>!['SMALL','H3'].includes(s.tagName)),
+            title:slide.querySelector('h3').textContent,source:[...slide.children].filter(s=>!['SMALL','H3'].includes(s.tagName)&&s!==question&&!s.matches('.step-recap,.demo')),
             questions:[question.textContent,'그 판단의 근거로 짚은 도면의 위치나 시범의 값·단위를 쓰세요.'],
             anchor:slide,where:'beforeend',url:url.href,current:!slide.hidden,items}))return;
         }
